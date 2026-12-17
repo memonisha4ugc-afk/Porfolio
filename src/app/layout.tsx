@@ -1,0 +1,98 @@
+
+import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
+import { Inter_Tight, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import "./globals.css";
+import { SmoothScrollProvider } from "@/lib/scroll";
+
+const interTight = Inter_Tight({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+  weight: ["300", "400", "500", "600", "700"],
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  variable: "--font-serif",
+  display: "swap",
+  weight: "400",
+  style: ["normal", "italic"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+  weight: ["400", "500"],
+});
+
+export const viewport: Viewport = {
+  themeColor: "#F4F2EE",
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+};
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://thasikaragupathy.github.io/Portfolio"),
+  title: "Naganathan Monisha | Undergraduate",
+  description:
+    "Portfolio of Naganathan Monisha — Information and Communication Technology undergraduate",
+  keywords: [
+    "Naganathan Monisha",
+    "Frontend Developer",
+    "UI/UX Designer",
+    "University of Vavuniya",
+    "Portfolio",
+  ],
+  authors: [
+    {
+      name: "Naganathan Monisha",
+      url: "https://github.com/memonisha4ugc-afk",
+    },
+  ],
+  creator: "Naganathan Monisha",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://thasikaragupathy.github.io/Portfolio",
+    title: "Naganathan Monisha | Frontend Developer",
+    siteName: "Naganathan Monisha Portfolio",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Naganathan Monisha | Frontend Developer",
+    description:
+      "Information Technology undergraduate and frontend developer. Building digital experiences with code, creativity, and curiosity.",
+  },
+  icons: {
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      className={`${interTight.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} scroll-smooth`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(()=>{try{const saved=localStorage.getItem('portfolio-theme');const dark=saved?saved==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',dark);document.documentElement.style.colorScheme=dark?'dark':'light'}catch{}})()`,
+          }}
+        />
+      </head>
+      <body className="bg-warm-bg text-primary antialiased selection:bg-primary selection:text-warm-bg min-h-screen">
+        <SmoothScrollProvider>{children}</SmoothScrollProvider>
+      </body>
+    </html>
+  );
+}
